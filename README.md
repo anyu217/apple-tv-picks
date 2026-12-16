@@ -1,25 +1,26 @@
-# Apple TV+ 網友激推片單整理（Threads 討論精華）
+# Apple TV+ 網友激推片單整理（Threads 五大討論串精華）
 
-本網頁整理自 Threads 貼文 [`@allure_1988` 討論串](https://www.threads.com/@allure_1988/post/Dg84w-lDpZj?hl=zh-tw) 與 [`@psjxmi` 13 部推薦圖卡清單](https://www.threads.com/@psjxmi/post/Dg9On6wktNN?hl=zh-tw)，彙整大家一致推薦的 **Apple TV+ 原創影集與電影**、**Apple TV App 正確打開方式**，以及網友特別提醒的**追劇季數停損點**。
+本網頁綜合整理 5 篇 Threads 熱門 Apple TV 討論串與清單圖卡，彙整網友一致推薦的 **Apple TV+ 原創影集與電影**、**雙 Top 10 圖表榜單**、**追劇停損點提醒**，以及實用的 **App 字幕與片單設定教學**。
 
 ## 線上網頁版
 
 * GitHub Pages：<https://anyu217.github.io/apple-tv-picks/>
 
-## 收錄內容重點
+## 資料來源串
 
-1. **為什麼進 Apple TV 感覺片少還導流別家？**
-   * 首頁聚合 Disney+、HBO 與單片租借內容，訂閱真正涵蓋的是標示 **Apple Original（原創）** 的作品。
-   * 平台策略主打「量少質精」，多數作品質感極高。
-2. **完整收錄 21 部討論串推薦作品**
-   * 多人高頻推薦：《外放特務組》、《人生切割術》、《泰德拉索：錯棚教練趣事多》、《末日地堡》、《晨間直播秀》、《F1》等。
-   * `@psjxmi` 個人實看排行 `#1`～`#13` 完整圖卡清單。
-   * 其他網友推薦：《萬中選一》（《絕命毒師》主創新作）、《片廠風雲》、《誠實診療室》、《太空使命》、《末日光明》。
-3. **互動功能**
-   * 依「多人激推」、「@psjxmi 13 部排行」、「原創影集」、「電影」、「追劇提醒」快速篩選與關鍵字搜尋。
-   * 支援本地勾選「我的待看清單」（`localStorage`）與一鍵複製片單文字。
-   * 深色／淺色模式切換。
+1. [`@allure_1988` 原始求解討論串](https://www.threads.com/@allure_1988/post/Dg84w-lDpZj?hl=zh-tw)
+2. [`@psjxmi` 13 部實看排行圖卡](https://www.threads.com/@psjxmi/post/Dg9On6wktNN?hl=zh-tw)
+3. [`@624443__nov` 問片討論串](https://www.threads.com/share/DphPt7sB8)
+4. [`@kuok.oo` iCloud+ 附贈 Apple TV 推薦心得](https://www.threads.com/share/ESKD9THr6)
+5. [`@606tailin` 徵片單串（含 `@ebyyebebya_w_` 影集／電影雙 Top 10 圖表）](https://www.threads.com/share/JN-hUXPIY)
+6. [`@sherrykhc` 追劇心得與黑底字幕調整求助串](https://www.threads.com/share/GbU47xLt1)
+
+## 收錄規模與功能
+
+* **共收錄 44 部作品**：涵蓋跨串高共識作品（如《外放特務組》、《人生切割術》、《泰德拉索》、《末日地堡》、《萬中選一》、《黑鳥》、《厭世機器人》、《寡婦灣》、《樂動心旋律》等）與完整榜單。
+* **多維度篩選**：支援「多人激推必看」、「@psjxmi 13 部排行」、「Top 10 圖表榜單」、「影集」、「電影」、「追劇提醒」與「我的待看清單」。
+* **互動工具**：關鍵字搜尋（支援繁簡譯名如《流人》／《外放特務組》）、深淺色切換、`localStorage` 待看清單與一鍵複製。
 
 ## 資料範圍說明
 
-原貼文共約 198–199 則留言，因 Threads 未登入瀏覽限制，本整理僅收錄無須登入即可公開查看之貼文、作者回覆、13 張推薦圖卡與公開留言串；各作品英文原名與簡介經公開資料核對補充。
+因 Threads 未登入瀏覽對長串回覆設有顯示上限，本整理僅收錄無須登入即可公開查看之貼文、圖卡與公開留言；各作品中英文正式片名與簡介經公開資料交叉核對。
