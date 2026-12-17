@@ -2,9 +2,10 @@
 
 本網頁綜合整理 7 篇 Threads 熱門 Apple TV 討論串與清單圖卡，彙整網友一致推薦的 **Apple TV+ 原創影集、電影與紀錄片**、**雙 Top 10 圖表榜單**、**追劇停損點提醒**，以及實用的 **App 字幕與訂閱疑難排除教學**。
 
-## 線上網頁版
+## 線上網頁版（雙版本）
 
-* GitHub Pages：<https://anyu217.github.io/apple-tv-picks/>
+* **純標題極簡大海報版**：<https://anyu217.github.io/apple-tv-picks/>
+* **大圖＋簡易文字說明版**：<https://anyu217.github.io/apple-tv-picks/brief.html>
 
 ## 資料來源串
 

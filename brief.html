@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apple TV+ 網友激推片單｜大圖＋簡易文字說明版</title>
+  <meta name="description" content="綜合整理 Threads 8 篇熱門 Apple TV 討論串（含龍貓大王 29 部精選、@psjxmi 13 部排行、@ebyyebebya_w_ 雙 Top 10 圖表），收錄 68 部影集、電影與紀錄片推薦。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="mode-brief">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">Apple TV+</span>
+        <span>Threads 推薦片單</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn" href="./index.html">🖼️ 切換純標題版</a>
+        <button class="btn" id="copyWatchlistBtn" type="button">📋 複製待看 (<span id="watchlistCountTop">0</span>)</button>
+        <button class="btn" id="themeToggle" type="button">☀️ 切換淺色</button>
+        <button class="btn btn-primary" data-info-key="sources" type="button">資料來源 ↗</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="info-triggers" aria-label="標題與說明選單">
+      <h1 class="page-title-compact">Apple TV+ 網友激推片單（大圖＋簡述版）</h1>
+      <button class="info-pill-btn" data-info-key="why" type="button">🧭 為什麼感覺片少？</button>
+      <button class="info-pill-btn" data-info-key="caveats" type="button">⚠️ 追劇季數停損點</button>
+      <button class="info-pill-btn" data-info-key="tips" type="button">🛠️ 黑底字幕與設定</button>
+      <button class="info-pill-btn" data-info-key="sources" type="button">🔗 資料來源與榜單（8串）</button>
+    </section>
+
+    <section class="controls-wrap" aria-label="篩選與搜尋">
+      <div class="controls-top">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" type="search" placeholder="搜尋片名、英文原名、別譯（如流人）、類型、演員或脆友評語..." />
+        </div>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-filter="all" type="button">全部作品</button>
+        <button class="tab-btn" data-filter="consensus" type="button">🔥 多人激推必看</button>
+        <button class="tab-btn" data-filter="totoro" type="button">🐉 龍貓大王精選</button>
+        <button class="tab-btn" data-filter="psjxmi" type="button">🏆 @psjxmi 13 部排行</button>
+        <button class="tab-btn" data-filter="ebyy" type="button">📊 Top 10 圖表榜單</button>
+        <button class="tab-btn" data-filter="series" type="button">📺 影集</button>
+        <button class="tab-btn" data-filter="movie" type="button">🎬 電影</button>
+        <button class="tab-btn" data-filter="doc" type="button">🎞️ 紀錄片</button>
+        <button class="tab-btn" data-filter="caveat" type="button">⚠️ 有追劇提醒</button>
+        <button class="tab-btn" data-filter="watchlist" type="button">✅ 我的待看清單</button>
+      </div>
+    </section>
+
+    <div class="results-meta">
+      <span id="resultsCountText">顯示全部 68 部推薦作品</span>
+      <span id="sortHintText">點選任意海報或上方標題按鈕即可查看完整介紹</span>
+    </div>
+
+    <section class="cards-grid" id="cardsGrid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p style="margin: 0;">
+        整理自 Threads 8 篇討論串（2026-12-17 更新）· <button type="button" data-info-key="sources" style="background:none;border:none;color:var(--accent);cursor:pointer;padding:0;font:inherit;text-decoration:underline;">點此查看全部來源連結與收錄說明</button>
+      </p>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="info-modal-panel">
+      <button class="modal-close" id="infoCloseBtn" type="button" aria-label="關閉視窗">✕</button>
+      <div id="infoModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalCloseBtn" type="button" aria-label="關閉預覽">✕</button>
+      <img class="modal-poster" id="modalPosterImg" src="" alt="" referrerpolicy="no-referrer" />
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已複製待看清單！</div>
+
+  <script>window.PAGE_MODE = "brief";</script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
