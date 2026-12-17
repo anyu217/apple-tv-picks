@@ -498,6 +498,68 @@
       display: flex;
     }
 
+    .info-triggers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 14px;
+      align-items: center;
+    }
+
+    .page-title-compact {
+      margin: 0 10px 0 0;
+      font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .info-pill-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--soft);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .info-pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .info-modal-panel {
+      width: min(700px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+
+    .info-modal-panel h2 {
+      margin: 0 36px 14px 0;
+      font-size: 1.25rem;
+    }
+
+    .info-modal-panel ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--soft);
+      font-size: 0.94rem;
+    }
+
+    .info-modal-panel li + li {
+      margin-top: 8px;
+    }
+
     .watch-fab {
       position: absolute;
       top: 10px;
@@ -507,7 +569,7 @@
       height: 34px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(11, 12, 16, 0.68);
+      background: rgba(11, 12, 16, 0.72);
       backdrop-filter: blur(8px);
       color: #ffffff;
       font-size: 0.95rem;
@@ -516,8 +578,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.85;
+      opacity: 0;
       transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .media-card:hover .watch-fab,
+    .watch-fab.saved {
+      opacity: 1;
     }
 
     .watch-fab:hover {
@@ -902,85 +969,23 @@
     <div class="container topbar-inner">
       <div class="brand">
         <span class="brand-badge">Apple TV+</span>
-        <span>Threads 七大討論串推薦片單</span>
+        <span>Threads 推薦片單</span>
       </div>
       <div class="topbar-actions">
-        <button class="btn" id="copyWatchlistBtn" type="button">📋 複製待看清單 (<span id="watchlistCountTop">0</span>)</button>
+        <button class="btn" id="copyWatchlistBtn" type="button">📋 複製待看 (<span id="watchlistCountTop">0</span>)</button>
         <button class="btn" id="themeToggle" type="button">☀️ 切換淺色</button>
-        <a class="btn btn-primary" href="#sources">資料來源串 ↗</a>
+        <button class="btn btn-primary" data-info-key="sources" type="button">資料來源 ↗</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div class="hero-card">
-        <div class="eyebrow">Threads 七篇熱門 Apple TV 討論串整合 · 2026-12-17 更新</div>
-        <h1>Apple TV 打開都是別家片？<br />網友一致推薦的「原創精品片單」</h1>
-        <p class="hero-sub">
-          整合 7 篇 Threads 熱門討論串與高讚圖卡（含 <code>@totorojackfanta</code> 龍貓大王 29 部影集／電影／紀錄片專題、<code>@psjxmi</code> 13 部實看排行、<code>@ebyyebebya_w_</code> 雙 Top 10 圖表與 <code>@gideon.choo</code> 電影討論串），幫你一次整理 Apple Original 影集、電影、紀錄片與追劇停損點。
-        </p>
-
-        <div class="source-pills">
-          <a class="source-pill" href="https://www.threads.com/@allure_1988/post/Dg84w-lDpZj?hl=zh-tw" target="_blank" rel="noopener noreferrer">1. @allure_1988 原始求解串 ↗</a>
-          <a class="source-pill" href="https://www.threads.com/@psjxmi/post/Dg9On6wktNN?hl=zh-tw" target="_blank" rel="noopener noreferrer">2. @psjxmi 13 部排行 ↗</a>
-          <a class="source-pill" href="https://www.threads.com/share/DphPt7sB8" target="_blank" rel="noopener noreferrer">3. @624443__nov 問片串 ↗</a>
-          <a class="source-pill" href="https://www.threads.com/share/ESKD9THr6" target="_blank" rel="noopener noreferrer">4. @kuok.oo iCloud+ 推薦 ↗</a>
-          <a class="source-pill" href="https://www.threads.com/share/JN-hUXPIY" target="_blank" rel="noopener noreferrer">5. @606tailin &amp; Top 10 ↗</a>
-          <a class="source-pill" href="https://www.threads.com/share/GbU47xLt1" target="_blank" rel="noopener noreferrer">6. @sherrykhc 追劇與字幕 ↗</a>
-          <a class="source-pill" href="https://www.threads.com/share/BBL2joOBnc" target="_blank" rel="noopener noreferrer">7. @gideon.choo 電影推坑 ↗</a>
-          <a class="source-pill" href="https://www.threads.com/share/BAbixRlkuy" target="_blank" rel="noopener noreferrer">8. 龍貓大王 29 部精選 ↗</a>
-        </div>
-
-        <div class="stats-row">
-          <div class="stat-box">
-            <div class="stat-num" id="totalCountStat">68</div>
-            <div class="stat-label">收錄影集 / 電影 / 紀錄片</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num" id="consensusCountStat">21</div>
-            <div class="stat-label">跨串多人激推高共識作</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">29 部</div>
-            <div class="stat-label">龍貓大王紀錄片・影集・電影</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num" id="watchlistCountHero">0</div>
-            <div class="stat-label">你勾選的待看片單</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="insights-grid" aria-label="觀看指南、追劇避雷與實用設定">
-      <article class="insight-card">
-        <h2>🧭 為什麼感覺片少、還一直導流外平台？</h2>
-        <ul>
-          <li><strong>App 首頁是「跨平台聚合」：</strong>Apple TV App 會混入 Disney+、HBO 與單片租購內容；訂閱（或 iCloud+ 附贈）僅涵蓋標示 <strong>Apple Original（原創）</strong> 的作品（<code>@violet181013</code>、<code>@meta.ai</code>）。</li>
-          <li><strong>名字為什麼那麼亂：</strong><code>@tikkwai</code> 分享新聞指出 Apple 把串流服務「+」拿掉統一叫 Apple TV，導致機上盒、App、租片平台與訂閱服務全都同名。</li>
-          <li><strong>量少但質感極高：</strong><code>@kuok.oo</code> 形容「30 塊看這種品質真的賺到」；<code>@inkcares</code> 則補充若當作 iCloud+ 附贈體驗很划算（Music 每天更常聽）。</li>
-        </ul>
-      </article>
-
-      <article class="insight-card">
-        <h2>⚠️ 網友提醒的「追劇季數停損點」</h2>
-        <ul>
-          <li><strong>《晨間直播秀》（The Morning Show）</strong><span class="caveat-pill">看第 1 季就好</span><br /><code>@psjxmi</code> 與 <code>@yen1204jin</code> 一致建議；另 <code>@abedefuyaya</code> 推爆劇中翻唱〈Creep〉。</li>
-          <li><strong>《德黑蘭行動》（Tehran）</strong><span class="caveat-pill">看前 2 季就好</span><br /><code>@psjxmi</code> 排在個人榜第 3 名，但建議追到第 2 季即可。</li>
-          <li><strong>《劫持驚魂錄》（Hijack）</strong><span class="caveat-pill">看第 1 季就好</span><br /><code>@psjxmi</code> 提醒第 1 季最精彩（貼文寫作「劫持驚魂路」）。</li>
-          <li><strong>《誠實診療室》（Shrinking）</strong><span class="caveat-pill">前 2 季佳</span><br /><code>@peaceminusttwo</code> 分享：「前兩季不錯，但第 3 季開始覺得有點拖沓」。</li>
-        </ul>
-      </article>
-
-      <article class="insight-card">
-        <h2>🛠️ 留言區實測「Apple TV 實用小撇步」</h2>
-        <ul>
-          <li><strong>消滅「黑底白字」醜字幕：</strong>經 <code>@simonkwok99</code> 與 <code>@ian_._life1219</code> 解答：到裝置「<strong>設定 → 輔助使用 → 字幕與隱藏式字幕 → 樣式</strong>」改透明背景即可。</li>
-          <li><strong>有買 iCloud+ 卻沒權限看 Apple TV？：</strong><code>@gideon.choo</code> 回覆 <code>@sakawong0124</code> 建議嘗試退訂／重新加入訂閱狀態。</li>
-          <li><strong>「稍後觀看／待看清單」在哪找？：</strong><code>@tinana_master</code> 解答：回到 App 首頁往下滑，就能找到「待看清單」區塊。</li>
-        </ul>
-      </article>
+    <section class="info-triggers" aria-label="標題與說明選單">
+      <h1 class="page-title-compact">Apple TV+ 網友激推片單</h1>
+      <button class="info-pill-btn" data-info-key="why" type="button">🧭 為什麼感覺片少？</button>
+      <button class="info-pill-btn" data-info-key="caveats" type="button">⚠️ 追劇季數停損點</button>
+      <button class="info-pill-btn" data-info-key="tips" type="button">🛠️ 黑底字幕與設定</button>
+      <button class="info-pill-btn" data-info-key="sources" type="button">🔗 資料來源與榜單（8串）</button>
     </section>
 
     <section class="controls-wrap" aria-label="篩選與搜尋">
@@ -1006,47 +1011,26 @@
 
     <div class="results-meta">
       <span id="resultsCountText">顯示全部 68 部推薦作品</span>
-      <span id="sortHintText">預設排序：跨串多人激推優先，接續排行與其他推薦</span>
+      <span id="sortHintText">點選任意海報或上方標題按鈕即可查看完整介紹</span>
     </div>
 
     <section class="cards-grid" id="cardsGrid" aria-live="polite"></section>
-
-    <section class="section-box" id="sources">
-      <h2>📱 補充：兩篇「繼續觀看／熱門榜」App 截圖紀錄</h2>
-      <p style="margin: 0 0 14px; color: var(--muted); font-size: 0.92rem;">
-        討論串中也拍下了台灣 Apple TV App 首頁的榜單與「繼續觀看」截圖，可一併對照：
-      </p>
-      <div class="two-col">
-        <div>
-          <h3 style="margin: 0 0 8px; font-size: 1rem;">📺 @allure_1988 原貼文 App 熱門榜截圖</h3>
-          <ul class="mini-list">
-            <li><strong>電視節目 Top 3：</strong>No.1 《12 12 12》、No.2 《賈斯汀》（TIMBERLAKE 紀錄片）、No.3 《外放特務組》（第 4 位截斷為「末...」）</li>
-            <li><strong>電影 Top 3：</strong>No.1 《F1》、No.2 《一級玩家》（非原創）、No.3 《蜘蛛人：離家日》（非原創，第 4 位截斷為「12...」史努比圖卡）</li>
-          </ul>
-        </div>
-        <div>
-          <h3 style="margin: 0 0 8px; font-size: 1rem;">▶️ @sherrykhc「在 Apple TV 上繼續觀看」截圖</h3>
-          <ul class="mini-list">
-            <li><strong>《F1 電影》</strong>（2 小時 36 分鐘）</li>
-            <li><strong>《寡婦灣》（Widow's Bay）</strong>（第 1 季第 1 集 · 37 分鐘）</li>
-            <li><strong>《厭世機器人》（Murderbot）</strong>（第 1 季第 1 集 · 26 分鐘）</li>
-            <li><strong>《人生切割術》（Severance）</strong>（最近加入）</li>
-          </ul>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="container">
-      <p style="margin: 0 0 6px;">
-        資料來源：Threads <a href="https://www.threads.com/@allure_1988/post/Dg84w-lDpZj?hl=zh-tw" target="_blank" rel="noopener noreferrer">@allure_1988</a>、<a href="https://www.threads.com/@psjxmi/post/Dg9On6wktNN?hl=zh-tw" target="_blank" rel="noopener noreferrer">@psjxmi</a>、<a href="https://www.threads.com/share/DphPt7sB8" target="_blank" rel="noopener noreferrer">@624443__nov</a>、<a href="https://www.threads.com/share/ESKD9THr6" target="_blank" rel="noopener noreferrer">@kuok.oo</a>、<a href="https://www.threads.com/share/JN-hUXPIY" target="_blank" rel="noopener noreferrer">@606tailin</a>、<a href="https://www.threads.com/share/GbU47xLt1" target="_blank" rel="noopener noreferrer">@sherrykhc</a>、<a href="https://www.threads.com/share/BBL2joOBnc" target="_blank" rel="noopener noreferrer">@gideon.choo</a> 與 <a href="https://www.threads.com/share/BAbixRlkuy" target="_blank" rel="noopener noreferrer">@totorojackfanta（龍貓大王）</a>（更新日期：2026-12-17）。
-      </p>
       <p style="margin: 0;">
-        說明：因 Threads 未登入瀏覽對長串回覆有顯示上限，本頁僅收錄無須登入即可公開查看之貼文、圖卡與公開留言；各作品中英文正式片名、類型與簡介經公開資料交叉核對。
+        整理自 Threads 8 篇討論串（2026-12-17 更新）· <button type="button" data-info-key="sources" style="background:none;border:none;color:var(--accent);cursor:pointer;padding:0;font:inherit;text-decoration:underline;">點此查看全部來源連結與收錄說明</button>
       </p>
     </div>
   </footer>
+
+  <div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="info-modal-panel">
+      <button class="modal-close" id="infoCloseBtn" type="button" aria-label="關閉視窗">✕</button>
+      <div id="infoModalContent"></div>
+    </div>
+  </div>
 
   <div class="modal-backdrop" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-panel">
@@ -2383,16 +2367,10 @@
     const searchInput = document.getElementById("searchInput");
     const resultsCountText = document.getElementById("resultsCountText");
     const sortHintText = document.getElementById("sortHintText");
-    const totalCountStat = document.getElementById("totalCountStat");
-    const consensusCountStat = document.getElementById("consensusCountStat");
     const watchlistCountTop = document.getElementById("watchlistCountTop");
-    const watchlistCountHero = document.getElementById("watchlistCountHero");
     const copyWatchlistBtn = document.getElementById("copyWatchlistBtn");
     const themeToggle = document.getElementById("themeToggle");
     const toast = document.getElementById("toast");
-
-    totalCountStat.textContent = ITEMS.length;
-    consensusCountStat.textContent = ITEMS.filter((i) => i.consensus).length;
 
     function showToast(msg) {
       toast.textContent = msg;
@@ -2402,7 +2380,6 @@
 
     function syncWatchlistCounts() {
       watchlistCountTop.textContent = watchlist.size;
-      watchlistCountHero.textContent = watchlist.size;
     }
 
     function saveWatchlist() {
@@ -2613,12 +2590,87 @@
       openPosterModal(id);
     });
 
+    const infoModal = document.getElementById("infoModal");
+    const infoModalContent = document.getElementById("infoModalContent");
+    const infoCloseBtn = document.getElementById("infoCloseBtn");
+
+    const INFO_SECTIONS = {
+      why: `
+        <h2 id="infoModalTitle">🧭 為什麼感覺片少、還一直導流外平台？</h2>
+        <ul>
+          <li><strong>App 首頁是「跨平台聚合」：</strong>Apple TV App 會混入 Disney+、HBO 與單片租購內容；訂閱（或 iCloud+ 附贈）僅涵蓋標示 <strong>Apple Original（原創）</strong> 的作品（<code>@violet181013</code>、<code>@meta.ai</code>）。</li>
+          <li><strong>名字為什麼那麼亂：</strong><code>@tikkwai</code> 分享新聞指出 Apple 把串流服務「+」拿掉統一叫 Apple TV，導致機上盒、App、租片平台與訂閱服務全都同名。</li>
+          <li><strong>量少但質感極高：</strong><code>@kuok.oo</code> 形容「30 塊看這種品質真的賺到」；<code>@inkcares</code> 則補充若當作 iCloud+ 附贈體驗很划算（Music 每天更常聽）。</li>
+          <li><strong>給前幾集一點耐心：</strong><code>@sunicer</code> 提醒 Apple 原創劇題材偏深或慢熱，多給一點時間會越看越入迷。</li>
+        </ul>
+      `,
+      caveats: `
+        <h2 id="infoModalTitle">⚠️ 網友提醒的「追劇季數停損點」</h2>
+        <ul>
+          <li><strong>《晨間直播秀》（The Morning Show）</strong> <span class="caveat-pill">看第 1 季就好</span><br /><code>@psjxmi</code> 與 <code>@yen1204jin</code> 一致建議；另 <code>@abedefuyaya</code> 推爆劇中翻唱〈Creep〉。</li>
+          <li><strong>《德黑蘭行動》（Tehran）</strong> <span class="caveat-pill">看前 2 季就好</span><br /><code>@psjxmi</code> 排在個人榜第 3 名，但建議追到第 2 季即可。</li>
+          <li><strong>《劫持驚魂錄》（Hijack）</strong> <span class="caveat-pill">看第 1 季就好</span><br /><code>@psjxmi</code> 提醒第 1 季最精彩（貼文寫作「劫持驚魂路」）。</li>
+          <li><strong>《誠實診療室》（Shrinking）</strong> <span class="caveat-pill">前 2 季佳</span><br /><code>@peaceminusttwo</code> 分享：「前兩季不錯，但第 3 季開始覺得有點拖沓」。</li>
+        </ul>
+      `,
+      tips: `
+        <h2 id="infoModalTitle">🛠️ 留言區實測「Apple TV 實用小撇步」</h2>
+        <ul>
+          <li><strong>消滅「黑底白字」醜字幕：</strong>經 <code>@simonkwok99</code> 與 <code>@ian_._life1219</code> 解答：到裝置「<strong>設定 → 輔助使用 → 字幕與隱藏式字幕 → 樣式</strong>」（或 Apple TV 機上盒設定）改透明背景即可。</li>
+          <li><strong>有買 iCloud+ 卻沒權限看 Apple TV？：</strong><code>@gideon.choo</code> 回覆 <code>@sakawong0124</code> 建議嘗試退訂／重新加入訂閱狀態。</li>
+          <li><strong>「稍後觀看／待看清單」在哪找？：</strong><code>@tinana_master</code> 解答：回到 App 首頁往下滑，就能找到「待看清單」區塊。</li>
+          <li><strong>電視觀影加成：</strong><code>@wooqoo.fun</code> 與 <code>@kuok.oo</code> 建議有電視可搭配 Apple TV 4K 機上盒（或收二手三代）。</li>
+        </ul>
+      `,
+      sources: `
+        <h2 id="infoModalTitle">🔗 Threads 資料來源（8 篇）與統計</h2>
+        <p style="margin:0 0 12px;color:var(--soft);font-size:0.92rem;">
+          共收錄 <strong>${ITEMS.length} 部</strong>作品（其中 <strong>${ITEMS.filter((i) => i.consensus).length} 部</strong>為跨串多人激推），含龍貓大王 29 部專題、<code>@psjxmi</code> 13 部排行與 <code>@ebyyebebya_w_</code> 雙 Top 10 圖表。
+        </p>
+        <div class="source-pills" style="margin-bottom:16px;">
+          <a class="source-pill" href="https://www.threads.com/@allure_1988/post/Dg84w-lDpZj?hl=zh-tw" target="_blank" rel="noopener noreferrer">1. @allure_1988 原始求解串 ↗</a>
+          <a class="source-pill" href="https://www.threads.com/@psjxmi/post/Dg9On6wktNN?hl=zh-tw" target="_blank" rel="noopener noreferrer">2. @psjxmi 13 部排行 ↗</a>
+          <a class="source-pill" href="https://www.threads.com/share/DphPt7sB8" target="_blank" rel="noopener noreferrer">3. @624443__nov 問片串 ↗</a>
+          <a class="source-pill" href="https://www.threads.com/share/ESKD9THr6" target="_blank" rel="noopener noreferrer">4. @kuok.oo iCloud+ 推薦 ↗</a>
+          <a class="source-pill" href="https://www.threads.com/share/JN-hUXPIY" target="_blank" rel="noopener noreferrer">5. @606tailin &amp; Top 10 ↗</a>
+          <a class="source-pill" href="https://www.threads.com/share/GbU47xLt1" target="_blank" rel="noopener noreferrer">6. @sherrykhc 追劇與字幕 ↗</a>
+          <a class="source-pill" href="https://www.threads.com/share/BBL2joOBnc" target="_blank" rel="noopener noreferrer">7. @gideon.choo 電影推坑 ↗</a>
+          <a class="source-pill" href="https://www.threads.com/share/BAbixRlkuy" target="_blank" rel="noopener noreferrer">8. 龍貓大王 29 部精選 ↗</a>
+        </div>
+        <h3 style="margin:0 0 8px;font-size:1rem;">📱 原貼文 App 截圖榜單對照</h3>
+        <ul>
+          <li><strong>@allure_1988 熱門榜：</strong>電視 Top 3 為《12 12 12》、《賈斯汀》、《外放特務組》；電影 Top 3 為《F1》、《一級玩家》（非原創）、《蜘蛛人：離家日》（非原創）。</li>
+          <li><strong>@sherrykhc 繼續觀看：</strong>《F1 電影》、《寡婦灣》、《厭世機器人》、《人生切割術》。</li>
+        </ul>
+        <p style="margin:12px 0 0;color:var(--muted);font-size:0.84rem;">
+          註：因 Threads 未登入瀏覽對長串回覆設有顯示上限，本頁僅收錄無須登入即可公開查看之貼文、圖卡與公開留言；各作品中英文片名與海報經公開資料核對。
+        </p>
+      `
+    };
+
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-info-key]");
+      if (!trigger) return;
+      const html = INFO_SECTIONS[trigger.dataset.infoKey];
+      if (!html) return;
+      infoModalContent.innerHTML = html;
+      infoModal.classList.add("open");
+    });
+
+    infoCloseBtn.addEventListener("click", () => infoModal.classList.remove("open"));
+    infoModal.addEventListener("click", (e) => {
+      if (e.target === infoModal) infoModal.classList.remove("open");
+    });
+
     modalCloseBtn.addEventListener("click", () => posterModal.classList.remove("open"));
     posterModal.addEventListener("click", (e) => {
       if (e.target === posterModal) posterModal.classList.remove("open");
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") posterModal.classList.remove("open");
+      if (e.key === "Escape") {
+        posterModal.classList.remove("open");
+        infoModal.classList.remove("open");
+      }
     });
 
     cardsGrid.addEventListener("click", (e) => {
