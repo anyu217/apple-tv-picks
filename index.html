@@ -431,9 +431,154 @@
     /* Cards Grid */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
+      gap: 18px;
       margin-bottom: 36px;
+    }
+
+    .card-main {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .poster-wrap {
+      position: relative;
+      width: 112px;
+      aspect-ratio: 2 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.16), rgba(192, 132, 252, 0.18));
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .poster-wrap:hover .poster-img {
+      transform: scale(1.04);
+    }
+
+    .poster-zoom {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      background: rgba(11, 12, 16, 0.72);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+
+    .poster-wrap:hover .poster-zoom {
+      opacity: 1;
+    }
+
+    .poster-fallback-box {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 10px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--soft);
+    }
+
+    .poster-wrap.poster-fallback .poster-img,
+    .poster-wrap.poster-fallback .poster-zoom {
+      display: none;
+    }
+
+    .poster-wrap.poster-fallback .poster-fallback-box {
+      display: flex;
+    }
+
+    .card-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    /* Poster Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(6, 8, 13, 0.78);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 22px;
+      position: relative;
+    }
+
+    .modal-poster {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
     }
 
     .media-card {
@@ -691,6 +836,21 @@
       .cards-grid {
         grid-template-columns: 1fr;
       }
+      .card-main {
+        grid-template-columns: 90px 1fr;
+        gap: 12px;
+      }
+      .poster-wrap {
+        width: 90px;
+      }
+      .modal-panel {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+      .modal-poster {
+        max-width: 210px;
+        margin: 0 auto;
+      }
     }
   </style>
 </head>
@@ -845,6 +1005,14 @@
     </div>
   </footer>
 
+  <div class="modal-backdrop" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalCloseBtn" type="button" aria-label="關閉預覽">✕</button>
+      <img class="modal-poster" id="modalPosterImg" src="" alt="" referrerpolicy="no-referrer" />
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">已複製待看清單！</div>
 
   <script>
@@ -855,6 +1023,7 @@
         title: "外放特務組",
         altTitle: "流人",
         enTitle: "Slow Horses",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/641/1604425.jpg",
         type: "series",
         genres: ["驚悚", "劇情片", "諜報"],
         meta: "2026年・第6季・單集約1時1分｜艾美獎最佳編劇得主・2027 金球獎提名",
@@ -873,6 +1042,7 @@
         id: "severance",
         title: "人生切割術",
         enTitle: "Severance",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/548/1371406.jpg",
         type: "series",
         genres: ["驚悚", "懸疑", "科幻"],
         meta: "2025年・第2季・單集約1時15分｜班·史提勒執導",
@@ -891,6 +1061,7 @@
         id: "ted-lasso",
         title: "泰德拉索：錯棚教練趣事多",
         enTitle: "Ted Lasso",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/634/1585930.jpg",
         type: "series",
         genres: ["喜劇", "運動", "療癒"],
         meta: "目前第4季（網友期待續季）｜Apple Original 招牌代表作",
@@ -909,6 +1080,7 @@
         id: "silo",
         title: "末日地堡",
         enTitle: "Silo",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/631/1577677.jpg",
         type: "series",
         genres: ["科幻", "懸疑", "末日"],
         meta: "Apple Original｜預計明年夏天迎來新季",
@@ -927,6 +1099,7 @@
         id: "pluribus",
         title: "萬中選一",
         enTitle: "Pluribus",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/592/1481086.jpg",
         type: "series",
         genres: ["科幻", "心理驚悚", "反烏托邦"],
         meta: "《絕命毒師》主創 Vince Gilligan 全新力作",
@@ -945,6 +1118,7 @@
         id: "the-studio",
         title: "片廠風雲",
         enTitle: "The Studio",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/569/1424520.jpg",
         type: "series",
         genres: ["喜劇", "諷刺"],
         meta: "塞斯·羅根自編自導自演・好萊塢眾星客串",
@@ -964,6 +1138,7 @@
         title: "晨間直播秀",
         altTitle: "晨間新聞秀",
         enTitle: "The Morning Show",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/594/1485135.jpg",
         type: "series",
         genres: ["劇情片", "媒體職場"],
         meta: "2021年・第2季・單集約52分｜3/31 推出新一季",
@@ -982,6 +1157,7 @@
         id: "shrinking",
         title: "誠實診療室",
         enTitle: "Shrinking",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/610/1527402.jpg",
         type: "series",
         genres: ["喜劇", "劇情片", "療癒"],
         meta: "傑森·席格爾 × 哈里遜·福特 暖心共演",
@@ -1000,6 +1176,7 @@
         id: "for-all-mankind",
         title: "太空使命",
         enTitle: "For All Mankind",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/616/1541416.jpg",
         type: "series",
         genres: ["科幻", "劇情片", "架空歷史"],
         meta: "Apple Original 長青旗艦影集（已有衍生劇《蘇聯星城》）",
@@ -1018,6 +1195,7 @@
         id: "black-bird",
         title: "黑鳥",
         enTitle: "Black Bird",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/501/1254750.jpg",
         type: "series",
         genres: ["犯罪", "傳記", "驚悚"],
         meta: "泰隆·艾格頓主演・真實犯罪事件改編",
@@ -1036,6 +1214,7 @@
         id: "murderbot",
         title: "厭世機器人",
         enTitle: "Murderbot",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/563/1408093.jpg",
         type: "series",
         genres: ["科幻", "喜劇"],
         meta: "第1季・單集約26分｜亞歷山大·史柯斯嘉主演・雨果獎神作改編",
@@ -1054,6 +1233,7 @@
         id: "widows-bay",
         title: "寡婦灣",
         enTitle: "Widow's Bay",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/623/1559488.jpg",
         type: "series",
         genres: ["黑色喜劇", "懸疑", "驚悚"],
         meta: "2026年・第1季・單集約37分｜馬修·瑞斯主演",
@@ -1072,6 +1252,7 @@
         id: "monarch",
         title: "君主計畫：神祕組織與怪獸之謎",
         enTitle: "Monarch: Legacy of Monsters",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/612/1530034.jpg",
         type: "series",
         genres: ["科幻", "冒險", "怪獸宇宙"],
         meta: "寇特·羅素 × 懷亞特·羅素父子同台・怪獸宇宙延伸影集",
@@ -1090,6 +1271,7 @@
         id: "your-friends-and-neighbors",
         title: "掩耳盜鄰",
         enTitle: "Your Friends & Neighbors",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/620/1550778.jpg",
         type: "series",
         genres: ["劇情片", "犯罪", "黑色幽默"],
         meta: "2026年・第2季・單集約55分｜喬·漢姆主演",
@@ -1108,6 +1290,7 @@
         id: "12-12-12",
         title: "12 12 12",
         enTitle: "12 12 12",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/651/1628295.jpg",
         type: "series",
         genres: ["犯罪", "驚悚"],
         meta: "台灣熱門電視節目 No.1｜安東尼·麥基、傑米·道南主演",
@@ -1126,6 +1309,7 @@
         id: "f1",
         title: "F1",
         enTitle: "F1",
+        poster: "https://m.media-amazon.com/images/M/MV5BNGI0MDI4NjEtOWU3ZS00ODQyLWFhYTgtNGYxM2ZkM2Q2YjE3XkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["動作", "運動"],
         meta: "2小時36分｜台灣 Apple TV 10 大熱門電影 No.1",
@@ -1144,6 +1328,7 @@
         id: "the-gorge",
         title: "禁谷",
         enTitle: "The Gorge",
+        poster: "https://m.media-amazon.com/images/M/MV5BOTQ5Y2QyYTktYmFmZi00NWJlLWE0MzgtYTA4M2I0ZjQwZjcxXkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["動作", "科幻", "驚悚"],
         meta: "安雅·泰勒-喬伊、米爾斯·泰勒主演",
@@ -1162,6 +1347,7 @@
         id: "coda",
         title: "樂動心旋律",
         enTitle: "CODA",
+        poster: "https://m.media-amazon.com/images/M/MV5BNzIzOTNjOTQtM2QzOC00NjFlLTljZDUtZmI4Yjg1YTkyMTBiXkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["劇情片", "音樂", "溫馨"],
         meta: "奧斯卡最佳影片得主",
@@ -1180,6 +1366,7 @@
         id: "macbeth",
         title: "馬克白",
         enTitle: "The Tragedy of Macbeth",
+        poster: "https://m.media-amazon.com/images/M/MV5BMWE0M2U3NzktZmVkOC00ZTkzLWI2NjEtODA3MmM5NjAyYWUwXkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["劇情片", "經典改編"],
         meta: "喬·柯恩執導・丹佐·華盛頓、法蘭西絲·麥朵曼主演",
@@ -1198,6 +1385,7 @@
         id: "greyhound",
         title: "怒海戰艦",
         enTitle: "Greyhound",
+        poster: "https://m.media-amazon.com/images/M/MV5BZTU3YzY0NjktMmRhMC00MzYyLWI0YmUtZGJkMzJjMWYwZDZkXkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["戰爭", "動作", "歷史"],
         meta: "湯姆·漢克斯主演編劇",
@@ -1216,6 +1404,7 @@
         id: "finch",
         title: "芬奇的旅程",
         enTitle: "Finch",
+        poster: "https://m.media-amazon.com/images/M/MV5BYjhhMGVkN2MtNDA3OC00M2E5LTg3ODYtZGJiNmIwNmQwMWYyXkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["科幻", "劇情片", "溫馨"],
         meta: "湯姆·漢克斯主演",
@@ -1234,6 +1423,7 @@
         id: "spirited",
         title: "聖誕頌歌",
         enTitle: "Spirited",
+        poster: "https://m.media-amazon.com/images/M/MV5BY2E3MWRiMjYtMjM2Yi00ZDJiLTgwZDctMjk2ZWQ0NjQyYzliXkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["喜劇", "歌舞", "節慶"],
         meta: "萊恩·雷諾斯、威爾·法洛主演",
@@ -1252,6 +1442,7 @@
         id: "long-way",
         title: "長路系列",
         enTitle: "Long Way Round / Long Way Down / Long Way Up",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/46/115890.jpg",
         type: "doc",
         genres: ["紀錄片", "冒險", "公路壯遊"],
         meta: "伊旺·麥奎格 × 查理·布爾曼｜共三部曲",
@@ -1272,6 +1463,7 @@
         id: "steve-martin-doc",
         title: "史提夫馬丁：喜劇人生二部曲",
         enTitle: "STEVE! (martin) a documentary in 2 pieces",
+        poster: "https://m.media-amazon.com/images/M/MV5BY2ZjZDA0ZjgtNjExMy00MDhmLWIyN2ItZDA1MDNjNTc0OGFmXkEyXkFqcGc@._V1_SX480_.jpg",
         type: "doc",
         genres: ["紀錄片", "傳記", "喜劇"],
         meta: "喜劇傳奇的笑與淚雙部曲",
@@ -1290,6 +1482,7 @@
         id: "the-big-conn",
         title: "詐騙大師",
         enTitle: "The Big Conn",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/400/1002446.jpg",
         type: "doc",
         genres: ["紀錄片", "犯罪"],
         meta: "美國史上最大宗社福詐騙案",
@@ -1308,6 +1501,7 @@
         id: "being-judy-heumann",
         title: "身而為人：茱蒂休曼",
         enTitle: "Being Judy Heumann",
+        poster: "https://m.media-amazon.com/images/M/MV5BYTgyNTZmNTItZjYxOS00Nzk0LWE4MGMtZWE1M2ZkZTk0MmU2XkEyXkFqcGc@._V1_SX480_.jpg",
         type: "doc",
         genres: ["紀錄片", "平權", "傳記"],
         meta: "改寫平權歷史的溫柔革命者",
@@ -1326,6 +1520,7 @@
         id: "still-michael-j-fox",
         title: "我還是我：米高福克斯",
         enTitle: "STILL: A Michael J. Fox Movie",
+        poster: "https://m.media-amazon.com/images/M/MV5BYjAyMjVjZGMtMzM4NS00MWM4LTkzMzUtNWZlMjJkMmJiODExXkEyXkFqcGc@._V1_SX480_.jpg",
         type: "doc",
         genres: ["紀錄片", "傳記"],
         meta: "日舞影展、艾美獎好評認證",
@@ -1344,6 +1539,7 @@
         id: "the-pigeon-tunnel",
         title: "此生如鴿：間諜小說大師勒卡雷",
         enTitle: "The Pigeon Tunnel",
+        poster: "https://m.media-amazon.com/images/M/MV5BNDcwNTIyYTItZjdjYS00YzVhLTgyMjktMmZmZmJkMDcwNzg5XkEyXkFqcGc@._V1_SX480_.jpg",
         type: "doc",
         genres: ["紀錄片", "傳記", "文學"],
         meta: "金獎導演 埃洛·莫里斯 執導",
@@ -1362,6 +1558,7 @@
         id: "deaf-president-now",
         title: "八日學運：還我聽障校長！",
         enTitle: "Deaf President Now!",
+        poster: "https://m.media-amazon.com/images/M/MV5BYmE0MjYwMmYtNmE4Mi00YjBhLTk3NjktY2Q3NDQyZWQ5YjE3XkEyXkFqcGc@._V1_SX480_.jpg",
         type: "doc",
         genres: ["紀錄片", "歷史", "平權"],
         meta: "一場改變全美聽障民權的傳奇抗爭",
@@ -1380,6 +1577,7 @@
         id: "martin-scorsese-doc",
         title: "史柯西斯先生",
         enTitle: "MARTIN SCORSESE",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/593/1482501.jpg",
         type: "doc",
         genres: ["紀錄片", "電影", "傳記"],
         meta: "電影狂人的終身告白",
@@ -1400,6 +1598,7 @@
         id: "margos-got-money-troubles",
         title: "瑪歌沒錢途",
         enTitle: "Margo's Got Money Troubles",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/621/1554071.jpg",
         type: "series",
         genres: ["喜劇", "劇情片"],
         meta: "A24 出品・艾兒·芬妮主演",
@@ -1418,6 +1617,7 @@
         id: "dope-thief",
         title: "毒命之徒",
         enTitle: "Dope Thief",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/559/1398648.jpg",
         type: "series",
         genres: ["犯罪", "驚悚"],
         meta: "雷利·史考特監製・布萊恩·泰瑞·亨利主演",
@@ -1436,6 +1636,7 @@
         id: "brothers",
         title: "無間兄弟情",
         enTitle: "Brothers",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/642/1606577.jpg",
         type: "series",
         genres: ["喜劇"],
         meta: "馬修·麥康納 × 伍迪·哈里遜 再度合體",
@@ -1454,6 +1655,7 @@
         id: "lucky",
         title: "幸運女神",
         enTitle: "Lucky",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/632/1582019.jpg",
         type: "series",
         genres: ["犯罪", "驚悚"],
         meta: "安雅·泰勒-喬伊領銜主演",
@@ -1472,6 +1674,7 @@
         id: "the-afterparty",
         title: "續攤真要命",
         enTitle: "The Afterparty",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/488/1220528.jpg",
         type: "series",
         genres: ["推理", "喜劇"],
         meta: "一集一種電影類型・燒腦爆笑推理",
@@ -1490,6 +1693,7 @@
         id: "sugar",
         title: "謎探休格",
         enTitle: "Sugar",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/629/1574176.jpg",
         type: "series",
         genres: ["懸疑", "黑色偵探"],
         meta: "柯林·法洛主演・致敬經典好萊塢黑色偵探",
@@ -1508,6 +1712,7 @@
         id: "masters-of-the-air",
         title: "空戰群英",
         enTitle: "Masters of the Air",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253902.jpg",
         type: "series",
         genres: ["戰爭", "歷史", "劇情片"],
         meta: "史蒂芬·史匹柏 × 湯姆·漢克斯 聯手監製",
@@ -1526,6 +1731,7 @@
         id: "disclaimer",
         title: "免責聲明*",
         enTitle: "Disclaimer",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/538/1347291.jpg",
         type: "series",
         genres: ["懸疑", "心理驚悚"],
         meta: "艾方索·柯朗執導・凱特·布蘭琪主演",
@@ -1544,6 +1750,7 @@
         id: "the-lost-bus",
         title: "火燒天堂鎮",
         enTitle: "The Lost Bus",
+        poster: "https://m.media-amazon.com/images/M/MV5BZTIzNmQzYzUtNTdlNi00NmY5LThmNTYtMGFmZjUxMTgzOGNmXkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["災難", "驚悚", "真實改編"],
         meta: "馬修·麥康納領銜主演｜改編自加州天堂鎮野火救援",
@@ -1565,6 +1772,7 @@
         title: "永恆之境",
         altTitle: "Eternity",
         enTitle: "Eternity",
+        poster: "https://m.media-amazon.com/images/M/MV5BNzlmZTNiOTAtNzhlOC00ZTA1LWJhNTgtMDQ4YmY4NWIyNTA4XkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["奇幻", "浪漫", "喜劇"],
         meta: "伊莉莎白·歐森、米爾斯·泰勒、卡倫·透納主演",
@@ -1583,6 +1791,7 @@
         id: "fly-me-to-the-moon",
         title: "飛月情海",
         enTitle: "Fly Me to the Moon",
+        poster: "https://m.media-amazon.com/images/M/MV5BYzI4MzRlMGYtYWUwMC00M2FkLTliN2ItNDA1MDJhOTgwMzY5XkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["浪漫", "喜劇"],
         meta: "史嘉蕾·喬韓森、查寧·塔圖主演",
@@ -1601,6 +1810,7 @@
         id: "sunshine",
         title: "太陽浩劫",
         enTitle: "Sunshine",
+        poster: "https://m.media-amazon.com/images/M/MV5BNmExYTA4MGYtNWUwNC00YTZhLWE0YzUtMjI0OGYyMmQ4YTVkXkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["科幻", "心理驚悚"],
         meta: "2007年英國電影（非 Apple 原創・Apple TV 平台片源）",
@@ -1619,6 +1829,7 @@
         id: "lessons-in-chemistry",
         title: "化學課",
         enTitle: "Lessons in Chemistry",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/480/1202302.jpg",
         type: "series",
         genres: ["劇情片", "年代"],
         meta: "布麗·拉森主演・迷你影集",
@@ -1637,6 +1848,7 @@
         id: "pachinko",
         title: "柏青哥",
         enTitle: "Pachinko",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/532/1330795.jpg",
         type: "series",
         genres: ["劇情片", "歷史"],
         meta: "尹汝貞、金敏荷、李敏鎬主演",
@@ -1656,6 +1868,7 @@
         title: "歡迎來到施米加多！",
         altTitle: "Schmigadoon!",
         enTitle: "Schmigadoon!",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/453/1133956.jpg",
         type: "series",
         genres: ["音樂", "喜劇", "奇幻"],
         meta: "齊希·史壯、基根-麥可·奇主演",
@@ -1676,6 +1889,7 @@
         id: "servant",
         title: "靈異女僕",
         enTitle: "Servant",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/498/1245487.jpg",
         type: "series",
         genres: ["驚悚", "劇情片", "懸疑"],
         meta: "2023年・第4季・單集約29分｜奈沙馬蘭監製",
@@ -1694,6 +1908,7 @@
         id: "tehran",
         title: "德黑蘭行動",
         enTitle: "Tehran",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/607/1518736.jpg",
         type: "series",
         genres: ["驚悚", "動作", "諜報"],
         meta: "2026年・第3季・單集約46分",
@@ -1713,6 +1928,7 @@
         title: "劫持驚魂錄",
         altTitle: "劫持驚魂路",
         enTitle: "Hijack",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/608/1521070.jpg",
         type: "series",
         genres: ["驚悚", "劇情片"],
         meta: "2026年・第2季・單集約43分",
@@ -1731,6 +1947,7 @@
         id: "mayday",
         title: "礙的迫降",
         enTitle: "Mayday",
+        poster: "https://m.media-amazon.com/images/M/MV5BM2VmYWEzM2UtODNjZi00YTk1LWEzZjEtNzY4OGU0YTdkNmJmXkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["動作", "喜劇", "諜報"],
         meta: "2026年・1時50分｜2027 評論家選擇獎提名",
@@ -1749,6 +1966,7 @@
         id: "the-family-plan",
         title: "全家逃走中",
         enTitle: "The Family Plan",
+        poster: "https://m.media-amazon.com/images/M/MV5BMjcxYmNmNTktZDhlNS00ZGUzLTk2NGUtZDQwMDVmMWZkMjY0XkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["喜劇", "動作"],
         meta: "2023年・1時58分",
@@ -1767,6 +1985,7 @@
         id: "the-family-plan-2",
         title: "全家逃走中2：在節難逃",
         enTitle: "The Family Plan 2",
+        poster: "https://m.media-amazon.com/images/M/MV5BNzk4NWNmMDYtZmRmMC00NDcxLWEyYTAtNDc5YWQwZDhlODI1XkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["喜劇", "動作"],
         meta: "2025年・1時46分",
@@ -1785,6 +2004,7 @@
         id: "the-banker",
         title: "幕後大亨",
         enTitle: "The Banker",
+        poster: "https://m.media-amazon.com/images/M/MV5BZTRiY2YyNmYtY2M4My00MDBkLWE4ZDctZDlmMWQ4ZjMzZjQ2XkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["劇情片", "真實改編"],
         meta: "2時｜1960年代企業家真實故事改編",
@@ -1803,6 +2023,7 @@
         id: "napoleon",
         title: "拿破崙",
         enTitle: "Napoleon",
+        poster: "https://m.media-amazon.com/images/M/MV5BZGQ1NGUxNDUtNjg3Yi00ZTZjLWIwOTUtNDBjYWY5ZjVmZGI4XkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["劇情片", "動作", "歷史"],
         meta: "2024年・2時37分",
@@ -1821,6 +2042,7 @@
         id: "highest-2-lowest",
         title: "上流 × 下流",
         enTitle: "Highest 2 Lowest",
+        poster: "https://m.media-amazon.com/images/M/MV5BNTExYmRjMmMtMGRjMi00ZGIyLTkwZTAtOWExOTYwNmM4NTk3XkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["驚悚", "犯罪"],
         meta: "2025年・2時13分",
@@ -1841,6 +2063,7 @@
         id: "foundation",
         title: "基地",
         enTitle: "Foundation",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/573/1433544.jpg",
         type: "series",
         genres: ["科幻", "史詩"],
         meta: "改編自艾西莫夫經典科幻鉅作",
@@ -1859,6 +2082,7 @@
         id: "drops-of-god",
         title: "神之雫",
         enTitle: "Drops of God",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/458/1145384.jpg",
         type: "series",
         genres: ["劇情片", "美食品酒"],
         meta: "山下智久主演・法日跨國製作",
@@ -1877,6 +2101,7 @@
         id: "dark-matter",
         title: "人生複本",
         enTitle: "Dark Matter",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/633/1584721.jpg",
         type: "series",
         genres: ["科幻", "懸疑", "驚悚"],
         meta: "喬爾·埃哲頓、珍妮佛·康納莉主演",
@@ -1895,6 +2120,7 @@
         id: "stick",
         title: "一桿入魂",
         enTitle: "Stick",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/646/1615054.jpg",
         type: "series",
         genres: ["體育", "喜劇"],
         meta: "歐文·威爾遜主演",
@@ -1913,6 +2139,7 @@
         id: "star-city",
         title: "蘇聯星城",
         enTitle: "Star City",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/622/1556438.jpg",
         type: "series",
         genres: ["科幻", "架空歷史", "驚悚"],
         meta: "《太空使命》衍生影集",
@@ -1932,6 +2159,7 @@
         title: "極樂佈局",
         altTitle: "極樂直播中",
         enTitle: "Maximum Pleasure Guaranteed",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/629/1573004.jpg",
         type: "series",
         genres: ["黑色喜劇", "驚悚"],
         meta: "塔提安娜·瑪斯蘭尼主演",
@@ -1950,6 +2178,7 @@
         id: "shining-girls",
         title: "我會回來找妳",
         enTitle: "Shining Girls",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/406/1015813.jpg",
         type: "series",
         genres: ["懸疑", "驚悚", "科幻"],
         meta: "伊莉莎白·摩絲、傑米·貝爾主演",
@@ -1968,6 +2197,7 @@
         id: "prime-target",
         title: "關鍵暗算",
         enTitle: "Prime Target",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/553/1382698.jpg",
         type: "series",
         genres: ["懸疑", "驚悚"],
         meta: "李奧·伍道爾主演",
@@ -1986,6 +2216,7 @@
         id: "suspicion",
         title: "誰是綁架犯",
         enTitle: "Suspicion",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/575/1439204.jpg",
         type: "series",
         genres: ["犯罪", "驚悚"],
         meta: "烏瑪·舒曼主演",
@@ -2004,6 +2235,7 @@
         id: "see",
         title: "末日光明",
         enTitle: "See",
+        poster: "https://static.tvmaze.com/uploads/images/medium_portrait/416/1042167.jpg",
         type: "series",
         genres: ["科幻", "動作", "末日"],
         meta: "傑森·摩莫亞主演",
@@ -2022,6 +2254,7 @@
         id: "killers-of-the-flower-moon",
         title: "花月殺手",
         enTitle: "Killers of the Flower Moon",
+        poster: "https://m.media-amazon.com/images/M/MV5BZWY5ZDVjNTUtODI5Yy00MjFhLWEyM2EtYzZjM2VjZTI0MTBjXkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["犯罪", "歷史", "劇情片"],
         meta: "馬丁·史柯西斯執導・李奧納多、勞勃·狄尼洛主演",
@@ -2040,6 +2273,7 @@
         id: "tetris",
         title: "俄羅斯方塊",
         enTitle: "Tetris",
+        poster: "https://m.media-amazon.com/images/M/MV5BMDZhY2Y4ZGQtODk4MC00NGQwLWFiMWItNzU2M2Q3Nzk2MmVlXkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["傳記", "驚悚", "劇情片"],
         meta: "泰隆·艾格頓主演",
@@ -2059,6 +2293,7 @@
         title: "阿蓋爾",
         altTitle: "機密特務：阿蓋爾",
         enTitle: "Argylle",
+        poster: "https://m.media-amazon.com/images/M/MV5BNDkzMTU2OWUtZjA2ZS00ZmYxLWE2MzgtZDlhZDc1YjM4Yjk5XkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["動作", "諜報", "喜劇"],
         meta: "馬修·范恩執導・亨利·卡維爾、布萊絲·達拉斯·霍華主演",
@@ -2077,6 +2312,7 @@
         id: "wolfs",
         title: "惡狼特工",
         enTitle: "Wolfs",
+        poster: "https://m.media-amazon.com/images/M/MV5BNWI2MzdiM2ItMTg2Zi00MTYwLThlZmItM2FkNWI4NjE3ZjRhXkEyXkFqcGc@._V1_SX480_.jpg",
         type: "movie",
         genres: ["動作", "喜劇", "犯罪"],
         meta: "喬治·克隆尼、布萊德·彼特主演",
@@ -2257,18 +2493,30 @@
               </button>
             </div>
 
-            <div class="title-block">
-              <h3>《${escapeHtml(item.title)}》${item.altTitle ? `<span style="font-size:0.84rem;color:var(--muted);font-weight:500;">（又譯：${escapeHtml(item.altTitle)}）</span>` : ""}</h3>
-              <div class="en-title">${escapeHtml(item.enTitle)}</div>
-            </div>
+            <div class="card-main">
+              <div class="poster-wrap" data-preview-id="${item.id}" title="點擊放大海報與詳細介紹">
+                <img class="poster-img" src="${escapeHtml(item.poster || "")}" alt="${escapeHtml(item.title)} 海報" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.poster-wrap').classList.add('poster-fallback')" />
+                <span class="poster-zoom">🔍 大圖</span>
+                <div class="poster-fallback-box">
+                  <span>Apple TV+</span>
+                  <span style="margin-top:4px;font-weight:600;color:var(--muted);">${escapeHtml(item.title)}</span>
+                </div>
+              </div>
+              <div class="card-info">
+                <div class="title-block">
+                  <h3>《${escapeHtml(item.title)}》${item.altTitle ? `<span style="font-size:0.84rem;color:var(--muted);font-weight:500;">（又譯：${escapeHtml(item.altTitle)}）</span>` : ""}</h3>
+                  <div class="en-title">${escapeHtml(item.enTitle)}</div>
+                </div>
 
-            <div class="meta-line">
-              <span>${escapeHtml(item.genres.join("・"))}</span>
-              <span>·</span>
-              <span>${escapeHtml(item.meta)}</span>
-            </div>
+                <div class="meta-line">
+                  <span>${escapeHtml(item.genres.join("・"))}</span>
+                  <span>·</span>
+                  <span>${escapeHtml(item.meta)}</span>
+                </div>
 
-            <p class="desc">${escapeHtml(item.summary)}</p>
+                <p class="desc">${escapeHtml(item.summary)}</p>
+              </div>
+            </div>
 
             <div class="thread-note ${item.hasCaveat ? "has-caveat" : ""}">
               ${escapeHtml(item.threadNote)}
@@ -2297,7 +2545,51 @@
       render();
     });
 
+    const posterModal = document.getElementById("posterModal");
+    const modalPosterImg = document.getElementById("modalPosterImg");
+    const modalBody = document.getElementById("modalBody");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+    function openPosterModal(id) {
+      const item = ITEMS.find((x) => x.id === id);
+      if (!item) return;
+      modalPosterImg.src = item.poster || "";
+      modalPosterImg.alt = `${item.title} 海報`;
+      const typeInfo = getTypeInfo(item.type);
+      modalBody.innerHTML = `
+        <div class="badges">
+          ${getTotoroLabel(item)}
+          ${item.psjxmiRank !== null ? `<span class="badge badge-rank">@psjxmi #${item.psjxmiRank}</span>` : ""}
+          <span class="badge ${typeInfo.cls}">${typeInfo.label}</span>
+          ${item.consensus ? `<span class="badge badge-hot">多人激推</span>` : ""}
+        </div>
+        <h2 id="modalTitle" style="margin:4px 0 0;font-size:1.4rem;">《${escapeHtml(item.title)}》</h2>
+        <div class="en-title" style="margin-top:0;">${escapeHtml(item.enTitle)}${item.altTitle ? ` · 又譯：${escapeHtml(item.altTitle)}` : ""}</div>
+        <div class="meta-line">${escapeHtml(item.genres.join("・"))} · ${escapeHtml(item.meta)}</div>
+        <p class="desc" style="font-size:0.96rem;">${escapeHtml(item.summary)}</p>
+        <div class="thread-note ${item.hasCaveat ? "has-caveat" : ""}">${escapeHtml(item.threadNote)}</div>
+        <div class="recommenders" style="border-top:none;padding-top:2px;">
+          <span>推薦來源：</span>
+          ${item.recommenders.map((r) => `<span class="rec-handle">${escapeHtml(r)}</span>`).join("")}
+        </div>
+      `;
+      posterModal.classList.add("open");
+    }
+
+    modalCloseBtn.addEventListener("click", () => posterModal.classList.remove("open"));
+    posterModal.addEventListener("click", (e) => {
+      if (e.target === posterModal) posterModal.classList.remove("open");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") posterModal.classList.remove("open");
+    });
+
     cardsGrid.addEventListener("click", (e) => {
+      const preview = e.target.closest("[data-preview-id]");
+      if (preview) {
+        openPosterModal(preview.dataset.previewId);
+        return;
+      }
       const btn = e.target.closest(".watch-toggle");
       if (!btn) return;
       const id = btn.dataset.id;
